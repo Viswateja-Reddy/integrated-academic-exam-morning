@@ -1,0 +1,163 @@
+/* =====================================
+   ADMIN – HALL TICKET GENERATION
+   ==================================== */
+
+.admin-hallticket-page {
+  min-height: 100vh;
+  padding: 96px 1.75rem 2.75rem;
+  font-family: inherit;
+  background:
+    radial-gradient(circle at top left, rgba(248, 113, 113, 0.45), transparent 55%),
+    radial-gradient(circle at bottom right, rgba(249, 115, 22, 0.45), transparent 55%),
+    #020617;
+}
+
+.admin-hallticket-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.admin-hallticket-title {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #f9fafb;
+  margin-bottom: 2rem;
+}
+
+
+/* Form Card */
+.hallticket-form-card {
+  position: relative;
+  background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.9));
+  border-radius: 1.6rem;
+  padding: 2.3rem 2.2rem 2rem;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  box-shadow: 0 24px 80px rgba(15, 23, 42, 1);
+  backdrop-filter: blur(24px);
+  overflow: hidden;
+}
+
+.hallticket-form-card::before {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  background: conic-gradient(
+    from 210deg,
+    transparent 0deg,
+    rgba(248, 113, 113, 0.22) 70deg,
+    transparent 140deg,
+    rgba(249, 115, 22, 0.22) 210deg,
+    transparent 280deg
+  );
+  opacity: 0.6;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+/* Form Layout */
+.hallticket-form {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.hallticket-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: rgba(226, 232, 240, 0.96);
+}
+
+
+/* Inputs */
+.hallticket-form input {
+  padding: 0.85rem 0.95rem;
+  border-radius: 0.95rem;
+  border: 1px solid rgba(148, 163, 184, 0.6);
+  font-size: 0.95rem;
+  background: rgba(15, 23, 42, 0.85);
+  color: #e5e7eb;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, transform 0.15s ease;
+}
+
+.hallticket-form input::placeholder {
+  color: rgba(148, 163, 184, 0.75);
+}
+
+.hallticket-form input:focus {
+  outline: none;
+  border-color: rgba(248, 113, 113, 0.9);
+  box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.8), 0 0 25px rgba(248, 113, 113, 0.45);
+  background: rgba(15, 23, 42, 0.96);
+  transform: translateY(-1px);
+}
+
+/* Submit Button */
+.hallticket-form button {
+  align-self: flex-end;
+  margin-top: 0.6rem;
+  padding: 0.85rem 1.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(248, 250, 252, 0.25);
+  background: radial-gradient(circle at 0% 0%, #f97316 0%, #ef4444 50%, #b91c1c 100%);
+  color: #f9fafb;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  box-shadow: 0 22px 70px rgba(248, 113, 113, 0.9);
+}
+
+.hallticket-form button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 26px 90px rgba(248, 113, 113, 1);
+  filter: brightness(1.03);
+}
+
+.hallticket-form button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Messages */
+.form-error {
+  color: #fecaca;
+  font-size: 0.9rem;
+  background: rgba(248, 113, 113, 0.14);
+  border-radius: 0.85rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid rgba(248, 113, 113, 0.7);
+}
+
+.form-success {
+  color: #bbf7d0;
+  font-size: 0.9rem;
+  background: rgba(22, 163, 74, 0.18);
+  border-radius: 0.85rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid rgba(22, 163, 74, 0.7);
+}
+
+
+@media (max-width: 768px) {
+  .admin-hallticket-page {
+    padding: 88px 1.1rem 2rem;
+  }
+
+  .admin-hallticket-container {
+    padding: 0;
+  }
+
+  .hallticket-form-card {
+    padding: 2rem 1.6rem 1.8rem;
+    border-radius: 1.4rem;
+  }
+}
+

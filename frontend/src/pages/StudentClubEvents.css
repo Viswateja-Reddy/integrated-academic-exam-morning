@@ -1,0 +1,215 @@
+/* Student Club Events Page */
+
+.student-club-events {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 96px 1.75rem 2.75rem;
+  font-family: inherit;
+  background:
+    radial-gradient(circle at top left, rgba(248, 113, 113, 0.45), transparent 55%),
+    radial-gradient(circle at bottom right, rgba(249, 115, 22, 0.45), transparent 55%),
+    #020617;
+  min-height: 100vh;
+}
+
+.student-club-events h1 {
+  text-align: center;
+  font-size: 1.9rem;
+  font-weight: 600;
+  color: #f9fafb;
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+.student-club-events h1::after {
+  content: '';
+  display: block;
+  width: 90px;
+  height: 3px;
+  background: linear-gradient(90deg, #f97316, #ef4444);
+  margin: 0.75rem auto 0;
+  border-radius: 999px;
+}
+
+
+/* Grid */
+.events-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.75rem;
+}
+
+/* Card */
+.events-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.6rem;
+}
+
+/* glass card */
+.event-card {
+  position: relative;
+  background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.9));
+  border-radius: 1.4rem;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  box-shadow: 0 22px 70px rgba(15, 23, 42, 1);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  animation: fadeIn 0.5s ease forwards;
+  opacity: 0;
+}
+
+.event-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(120deg, rgba(248, 113, 113, 0.25), rgba(249, 115, 22, 0.25));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.event-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 28px 90px rgba(15, 23, 42, 1);
+  border-color: rgba(248, 113, 113, 0.85);
+}
+
+.event-card:hover::before {
+  opacity: 0.5;
+}
+
+/* header strip */
+.event-header {
+  padding: 1.1rem 1.35rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  border-bottom: 1px dashed rgba(51, 65, 85, 0.9);
+}
+
+.event-header h2 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 0;
+  color: #f9fafb;
+}
+
+.event-club {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.55);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(209, 213, 219, 0.9);
+}
+
+/* body */
+.event-body {
+  padding: 1.3rem 1.35rem 1.25rem;
+}
+
+.event-description {
+  color: rgba(209, 213, 219, 0.9);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 1.1rem;
+}
+
+/* details rows */
+.event-details {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.event-detail {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.86rem;
+  color: rgba(148, 163, 184, 0.95);
+}
+
+.event-detail span {
+  font-weight: 500;
+  color: #e5e7eb;
+}
+
+.event-detail i {
+  font-style: normal;
+  font-size: 1rem;
+}
+
+
+/* Empty / Error */
+.no-events {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: #6b7280;
+}
+
+.no-events span {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.no-events h3 {
+  font-size: 1.4rem;
+  color: #374151;
+}
+
+.error-message {
+  background: #fee2e2;
+  color: #b91c1c;
+  padding: 1rem;
+  border-radius: 10px;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+/* Loading */
+.loading-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.75rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .student-club-events {
+    padding: 88px 1.1rem 2rem;
+  }
+
+  .student-club-events h1 {
+    font-size: 1.7rem;
+  }
+
+  .events-container,
+  .loading-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.event-card:nth-child(1) { animation-delay: 0.1s; }
+.event-card:nth-child(2) { animation-delay: 0.2s; }
+.event-card:nth-child(3) { animation-delay: 0.3s; }
+.event-card:nth-child(4) { animation-delay: 0.4s; }

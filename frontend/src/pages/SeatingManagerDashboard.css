@@ -1,0 +1,376 @@
+/* =========================================
+   SEATING MANAGER DASHBOARD – DARK GLASS
+   ========================================= */
+
+/* Base Styles */
+.seating-manager-dashboard {
+  min-height: 100vh;
+  padding: 96px 1.75rem 2.75rem;
+  font-family: inherit;
+  color: #f9fafb;
+  background:
+    radial-gradient(circle at top left, rgba(248, 113, 113, 0.45), transparent 55%),
+    radial-gradient(circle at bottom right, rgba(249, 115, 22, 0.45), transparent 55%),
+    #020617;
+}
+
+/* Header */
+.dashboard-header {
+  margin-bottom: 2.5rem;
+  position: relative;
+  padding-bottom: 1.2rem;
+}
+
+.dashboard-header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.45rem;
+  color: #f9fafb;
+}
+
+.dashboard-header p {
+  font-size: 0.98rem;
+  color: rgba(148, 163, 184, 0.96);
+  max-width: 640px;
+  line-height: 1.6;
+}
+
+.dashboard-header::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 90px;
+  height: 3px;
+  background: linear-gradient(90deg, #f97316, #ef4444);
+  border-radius: 999px;
+}
+
+/* Section title */
+.section-title {
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin-bottom: 1.3rem;
+  color: #f9fafb;
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.45rem;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, #f97316, #ef4444);
+  border-radius: 999px;
+}
+
+/* Metrics Grid */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.3rem;
+  margin-bottom: 2.5rem;
+}
+
+/* Metric Card */
+.metric-card {
+  position: relative;
+  background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.9));
+  border-radius: 1.5rem;
+  padding: 1.8rem 1.7rem 1.5rem;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  box-shadow: 0 24px 80px rgba(15, 23, 42, 1);
+  backdrop-filter: blur(22px);
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.metric-card::before {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  background: conic-gradient(
+    from 210deg,
+    transparent 0deg,
+    rgba(248, 113, 113, 0.22) 70deg,
+    transparent 140deg,
+    rgba(249, 115, 22, 0.22) 210deg,
+    transparent 280deg
+  );
+  opacity: 0.6;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.metric-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 28px 95px rgba(15, 23, 42, 1);
+  border-color: rgba(248, 113, 113, 0.85);
+}
+
+.metric-icon {
+  font-size: 2.2rem;
+  margin-bottom: 0.9rem;
+  color: #f97316;
+}
+
+.metric-value {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  color: #f9fafb;
+}
+
+.metric-label {
+  font-size: 0.9rem;
+  color: rgba(148, 163, 184, 0.96);
+  font-weight: 500;
+}
+
+/* Status text inside metric value (Allocation Status) */
+.metric-value span[class^="status-"] {
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* You can map statuses like this if you want */
+.status-not-started {
+  background: rgba(148, 163, 184, 0.18);
+  color: #e5e7eb;
+  border: 1px solid rgba(148, 163, 184, 0.6);
+}
+
+/* Action Cards Grid */
+.actions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+/* Action Card */
+.action-card {
+  position: relative;
+  background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.9));
+  border-radius: 1.6rem;
+  padding: 2rem 1.8rem 1.7rem;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  box-shadow: 0 24px 80px rgba(15, 23, 42, 1);
+  backdrop-filter: blur(22px);
+  cursor: pointer;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.action-card::before {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  background: conic-gradient(
+    from 215deg,
+    transparent 0deg,
+    rgba(248, 113, 113, 0.22) 70deg,
+    transparent 140deg,
+    rgba(249, 115, 22, 0.22) 210deg,
+    transparent 280deg
+  );
+  opacity: 0.55;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.action-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 30px 100px rgba(15, 23, 42, 1);
+  border-color: rgba(248, 113, 113, 0.9);
+}
+
+.action-icon {
+  font-size: 2.3rem;
+  margin-bottom: 1.1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.action-card h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 0.45rem;
+  color: #f9fafb;
+  position: relative;
+  z-index: 1;
+}
+
+.action-card p {
+  font-size: 0.9rem;
+  color: rgba(209, 213, 219, 0.9);
+  line-height: 1.6;
+  margin-bottom: 1.2rem;
+  position: relative;
+  z-index: 1;
+  flex-grow: 1;
+}
+
+.action-arrow {
+  position: relative;
+  z-index: 1;
+  align-self: flex-end;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: rgba(248, 113, 113, 0.14);
+  color: #fed7d7;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.action-card:hover .action-arrow {
+  background: #f97316;
+  color: #111827;
+  transform: translateX(5px);
+}
+
+/* Empty State */
+.empty-state {
+  max-width: 640px;
+  margin: 0 auto;
+  margin-top: 0.75rem;
+  background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.9));
+  border-radius: 1.7rem;
+  padding: 2.6rem 2.1rem 2.2rem;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  box-shadow: 0 26px 90px rgba(15, 23, 42, 1);
+  backdrop-filter: blur(22px);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.empty-state::before {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  background: conic-gradient(
+    from 210deg,
+    transparent 0deg,
+    rgba(248, 113, 113, 0.25) 70deg,
+    transparent 140deg,
+    rgba(249, 115, 22, 0.25) 210deg,
+    transparent 280deg
+  );
+  opacity: 0.6;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.empty-state-icon {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 1rem;
+  color: #facc15;
+}
+
+.empty-state h3 {
+  position: relative;
+  z-index: 1;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #f9fafb;
+  margin-bottom: 0.5rem;
+}
+
+.empty-state p {
+  position: relative;
+  z-index: 1;
+  font-size: 0.93rem;
+  color: rgba(148, 163, 184, 0.96);
+  max-width: 520px;
+  margin: 0 auto 1.6rem;
+  line-height: 1.6;
+}
+
+/* Button inside empty state reuses global .btn / .btn-primary;
+   if not defined globally, you can add basic versions here. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem 1.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(248, 250, 252, 0.25);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-primary {
+  background: radial-gradient(circle at 0% 0%, #f97316 0%, #ef4444 50%, #b91c1c 100%);
+  color: #f9fafb;
+  box-shadow: 0 22px 70px rgba(248, 113, 113, 0.9);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 26px 90px rgba(248, 113, 113, 1);
+  filter: brightness(1.03);
+}
+
+/* Utilities (optional) for margin on button className "mt-4 inline-flex items-center" */
+.mt-4 {
+  margin-top: 1rem;
+}
+.inline-flex {
+  display: inline-flex;
+}
+.items-center {
+  align-items: center;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .metrics-grid,
+  .actions-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .seating-manager-dashboard {
+    padding: 88px 1.1rem 2rem;
+  }
+
+  .dashboard-header h1 {
+    font-size: 1.8rem;
+  }
+
+  .metrics-grid,
+  .actions-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .metric-card,
+  .action-card {
+    padding: 1.7rem 1.5rem 1.4rem;
+    border-radius: 1.4rem;
+  }
+
+  .empty-state {
+    padding: 2.2rem 1.7rem 2rem;
+    border-radius: 1.5rem;
+  }
+}

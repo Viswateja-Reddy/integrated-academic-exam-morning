@@ -1,0 +1,319 @@
+/* ===========================================
+   STUDENT SEATING – GLASS CARD
+   ========================================== */
+
+.seating-container {
+  min-height: 100vh;
+  padding: 96px 1.5rem 2.5rem;
+  background:
+    radial-gradient(circle at top left, rgba(248, 113, 113, 0.45), transparent 55%),
+    radial-gradient(circle at bottom right, rgba(249, 115, 22, 0.45), transparent 55%),
+    #020617;
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.seating-card {
+  width: 100%;
+  max-width: 640px;
+  margin: 1.5rem 0 0;
+  padding: 2.3rem 2.2rem 2.1rem;
+  border-radius: 1.8rem;
+  background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.9));
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  box-shadow: 0 26px 90px rgba(15, 23, 42, 1);
+  backdrop-filter: blur(24px);
+  position: relative;
+  overflow: hidden;
+}
+
+/* subtle diagonal glow */
+.seating-card::before {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  background: conic-gradient(
+    from 210deg,
+    transparent 0deg,
+    rgba(248, 113, 113, 0.18) 70deg,
+    transparent 140deg,
+    rgba(249, 115, 22, 0.18) 210deg,
+    transparent 280deg
+  );
+  opacity: 0.65;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+/* header */
+.seating-header {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  margin-bottom: 1.8rem;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px dashed rgba(148, 163, 184, 0.4);
+}
+
+.seating-title {
+  font-size: 1.7rem;
+  color: #f9fafb;
+  margin: 0 0 0.4rem;
+  font-weight: 600;
+}
+
+.seating-subtitle {
+  color: rgba(209, 213, 219, 0.9);
+  font-size: 0.96rem;
+}
+
+/* form */
+.seating-form {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.form-label {
+  font-weight: 500;
+  color: rgba(226, 232, 240, 0.96);
+  font-size: 0.9rem;
+}
+
+.required-asterisk {
+  color: #f97316;
+  margin-left: 0.1rem;
+}
+
+.form-input {
+  padding: 0.8rem 1rem;
+  border-radius: 0.95rem;
+  border: 1px solid rgba(148, 163, 184, 0.55);
+  background: rgba(15, 23, 42, 0.85);
+  color: #e5e7eb;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, transform 0.15s ease;
+}
+
+.form-input::placeholder {
+  color: rgba(148, 163, 184, 0.75);
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: rgba(248, 113, 113, 0.9);
+  box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.8), 0 0 25px rgba(248, 113, 113, 0.45);
+  background: rgba(15, 23, 42, 0.96);
+  transform: translateY(-1px);
+}
+
+.input-hint {
+  font-size: 0.82rem;
+  color: rgba(148, 163, 184, 0.9);
+}
+
+/* submit button – same gradient style */
+.submit-button {
+  margin-top: 0.4rem;
+  align-self: flex-start;
+  padding: 0.85rem 1.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(248, 250, 252, 0.25);
+  background: radial-gradient(circle at 0% 0%, #f97316 0%, #ef4444 50%, #b91c1c 100%);
+  color: #f9fafb;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 22px 70px rgba(248, 113, 113, 0.9);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.submit-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 26px 90px rgba(248, 113, 113, 1);
+  filter: brightness(1.03);
+}
+
+.submit-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* error message */
+.error-message {
+  margin-top: 1.2rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.9rem;
+  background: rgba(248, 113, 113, 0.12);
+  border: 1px solid rgba(248, 113, 113, 0.7);
+  color: #fecaca;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* allocation details card */
+.allocation-details {
+  position: relative;
+  z-index: 1;
+  margin-top: 2rem;
+  padding: 1.6rem 1.4rem 1.5rem;
+  border-radius: 1.3rem;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(15, 23, 42, 0.9);
+  box-shadow: 0 20px 70px rgba(15, 23, 42, 0.9);
+}
+
+.allocation-title {
+  font-size: 1.25rem;
+  color: #f9fafb;
+  margin: 0 0 1.1rem;
+  font-weight: 600;
+  text-align: center;
+  position: relative;
+  padding-bottom: 0.65rem;
+}
+
+.allocation-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f97316, #ef4444);
+}
+
+/* rows */
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid rgba(51, 65, 85, 0.8);
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+}
+
+.detail-label {
+  font-weight: 500;
+  color: rgba(148, 163, 184, 0.95);
+  font-size: 0.9rem;
+}
+
+.detail-value {
+  font-weight: 500;
+  color: #e5e7eb;
+  font-size: 0.95rem;
+}
+
+/* highlighted seat */
+.seat-highlight {
+  background: rgba(248, 113, 113, 0.16);
+  color: #fed7d7;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* logout pill */
+.logout-button {
+  position: absolute;
+  top: 80px;
+  right: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(15, 23, 42, 0.85);
+  color: rgba(209, 213, 219, 0.9);
+  font-size: 0.86rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.logout-button:hover {
+  background: rgba(248, 113, 113, 0.1);
+  border-color: rgba(248, 113, 113, 0.9);
+  color: #fecaca;
+  transform: translateY(-1px);
+}
+
+/* footer */
+.seating-footer {
+  width: 100%;
+  max-width: 640px;
+  margin-top: 1.9rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.32);
+  text-align: center;
+  color: rgba(148, 163, 184, 0.9);
+  font-size: 0.82rem;
+}
+
+/* responsive */
+@media (max-width: 640px) {
+  .seating-container {
+    padding: 88px 1.1rem 2rem;
+  }
+
+  .seating-card {
+    padding: 2rem 1.6rem 1.8rem;
+    border-radius: 1.5rem;
+  }
+
+  .detail-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .logout-button {
+    position: static;
+    align-self: flex-end;
+    margin-bottom: 0.6rem;
+  }
+}
+
+/* print: keep behaviour but neutral colors */
+@media print {
+  .seating-container {
+    padding: 0;
+    background: white;
+  }
+
+  .seating-card {
+    box-shadow: none;
+    border-radius: 0;
+    padding: 1.5rem;
+    max-width: 100%;
+    margin: 0;
+    background: white;
+    border: 1px solid #dee2e6;
+  }
+
+  .submit-button,
+  .logout-button {
+    display: none;
+  }
+}
