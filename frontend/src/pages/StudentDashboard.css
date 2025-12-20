@@ -325,18 +325,24 @@
   margin-top: 1.5rem;
 }
 
-.event-card {
-  background: white;
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-  transition: all 0.3s ease;
-  border: 1px solid var(--border);
+.event-card,
+.club-event-card {
+  background: radial-gradient(circle at top left, #fef3e7 12%, #fee2d5 40%, rgba(15, 23, 42, 0.9) 100%) !important;
+  border: 1px solid rgba(249, 115, 22, 0.6);
+  box-shadow: 0 26px 80px rgba(15, 23, 42, 0.9);
+  color: #020617 !important; /* base text */
 }
 
-.event-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+.event-card:hover,
+.club-event-card:hover {
+  border-color: rgba(249, 115, 22, 0.9);
+  box-shadow:
+    0 30px 95px rgba(249, 115, 22, 0.3),
+    0 0 0 1px rgba(249, 115, 22, 0.25);
+}
+.event-subtitle {
+  font-size: 0.9rem;
+  font-weight: 500;
 }
 
 .event-image {
@@ -348,6 +354,13 @@
 .event-content {
   padding: 1.5rem;
 }
+.event-meta-label {
+  font-weight: 600;
+}
+
+.event-meta-value {
+  font-weight: 500;
+}
 
 .event-date {
   font-size: 0.85rem;
@@ -358,11 +371,10 @@
   gap: 0.5rem;
 }
 
-.event-title {
-  font-size: 1.2rem;
-  font-weight: 600;
-  color: var(--text);
-  margin: 0 0 0.75rem 0;
+.event-title,
+.event-card h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
 }
 
 .event-description {
@@ -370,6 +382,11 @@
   font-size: 0.95rem;
   line-height: 1.6;
   margin-bottom: 1.25rem;
+}
+
+.event-card *,
+.club-event-card * {
+  color: #020617 !important;
 }
 
 /* Buttons */

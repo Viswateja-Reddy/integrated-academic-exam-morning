@@ -1,6 +1,8 @@
 import React from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import '../index.css';
+import './ClubDetail.css';
+
 
 const clubData = {
   came: {
@@ -30,7 +32,7 @@ const clubData = {
   },
   scope: {
     name: 'SCOPE Club',
-    about: 'The Student Community of Programmers and Engineers (SCOPE) is the technical hub of MLRIT, fostering innovation and technical skills among students through various workshops, hackathons, and coding competitions.',
+    about: 'The SCOPE Club at MLRIT is a prominent technical student body focused on strengthening practical, industry-aligned skills among students. It functions as a platform where learners move beyond classroom theory and gain exposure to real-world technologies through hands-on engagement.',
     knownFor: [
       'Annual hackathons and coding competitions',
       'Technical workshops and webinars',
@@ -38,7 +40,14 @@ const clubData = {
       'Open source contributions',
       'Coding bootcamps and training sessions'
     ],
-    gallery: Array(6).fill('https://via.placeholder.com/300x200?text=SCOPE+Event')
+    gallery: [
+      '/images/came/scope_logo.png',
+      '/images/came/scope_logo_2.jfif',
+      '/images/came/1.jfif',
+      '/images/came/2.jfif',
+      '/images/came/1.jfif',
+      '/images/came/2.jfif'
+    ]
   },
   nss: {
     name: 'NSS Club',

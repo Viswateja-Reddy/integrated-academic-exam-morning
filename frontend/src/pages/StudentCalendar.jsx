@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react'
 import api from '../services/api'
 import { SkeletonCard } from '../components/Skeleton'
+import './StudentCalendar.css';
+
 
 function StudentCalendar() {
   const [entries, setEntries] = useState([])

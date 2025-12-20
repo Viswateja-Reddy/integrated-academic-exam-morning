@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../services/api";
 import { motion } from "framer-motion";
+import ProgressTracker from "../components/ProgressTracker";
 import "./StudentDashboard.css";
 
 /* =========================
@@ -143,15 +144,20 @@ function StudentDashboard() {
 
         {/* Action Cards */}
         <div className="dashboard-grid">
-          {actions.map((action) => (
+          {actions.map((action, index) => (
             <ActionCard
-              key={action.title}
+              key={index}
               icon={action.icon}
               title={action.title}
               description={action.description}
               onClick={() => navigate(action.route)}
             />
           ))}
+        </div>
+
+        {/* Progress Tracker Section */}
+        <div className="dashboard-section">
+          <ProgressTracker />
         </div>
 
         {/* Informational Message */}

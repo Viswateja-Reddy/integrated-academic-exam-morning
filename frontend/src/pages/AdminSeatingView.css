@@ -226,3 +226,37 @@
     border-radius: 1.3rem;
   }
 }
+/* HARD OVERRIDE: make all text inside seating cards dark */
+.seating-actions-grid * ,
+.seating-cards-grid * ,
+.seating-card * ,
+.seating-action-card * {
+  color: #020617 !important;      /* almost black */
+  text-shadow: none !important;
+  opacity: 1 !important;
+}
+.seating-card,
+.seating-action-card {
+  background: radial-gradient(circle at top left, #fef3e7 15%, #fee2d5 45%, rgba(15, 23, 42, 0.85) 100%) !important;
+  border: 1px solid rgba(249, 115, 22, 0.55) !important;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.9) !important;
+}
+.action-card {
+  background: radial-gradient(circle at top left, #fef3e7 15%, #fee2d5 45%, rgba(15, 23, 42, 0.85) 100%) !important;
+}
+/* FINAL OVERRIDE: make all card text black */
+.seating-card,
+.seating-action-card,
+.seating-manager-card,
+.action-card {
+  color: #000000 !important;
+}
+
+.seating-card * ,
+.seating-action-card * ,
+.seating-manager-card * ,
+.action-card * {
+  color: #000000 !important;      /* pure black */
+  text-shadow: none !important;
+  opacity: 1 !important;
+}

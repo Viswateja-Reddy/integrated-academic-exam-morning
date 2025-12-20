@@ -374,3 +374,58 @@
     border-radius: 1.5rem;
   }
 }
+/* ===== FIX VISIBILITY ON SEATING MANAGER CARDS ===== */
+
+/* Generic card background: keep subtle glow but not pure white */
+.seating-card,
+.seating-action-card,
+.seating-manager-card {
+  background: radial-gradient(circle at top left, #fef3e7 15%, #fee2d5 45%, rgba(15, 23, 42, 0.85) 100%);
+  border-radius: 1.6rem;
+  border: 1px solid rgba(249, 115, 22, 0.55);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(18px);
+}
+
+/* Titles on each card */
+.seating-card-title,
+.seating-action-title,
+.seating-title {
+  color: #020617 !important;     /* almost black */
+  font-weight: 700;
+  font-size: 1.15rem;
+  margin-bottom: 0.4rem;
+  text-shadow: none;
+}
+
+/* Descriptions/subtitles */
+.seating-card-description,
+.seating-action-description,
+.seating-description {
+  color: #111827 !important;     /* dark gray */
+  font-weight: 500;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* Any “arrow” or footer icon should stay visible too */
+.seating-card-footer,
+.seating-card-arrow {
+  color: #f97316;
+  opacity: 1;
+}
+
+/* Do not fade text on hover – only glow border */
+.seating-card:hover,
+.seating-action-card:hover,
+.seating-manager-card:hover {
+  border-color: rgba(249, 115, 22, 0.85);
+  box-shadow: 0 30px 70px rgba(15, 23, 42, 0.95);
+}
+
+.seating-card:hover .seating-card-title,
+.seating-card:hover .seating-card-description,
+.seating-action-card:hover .seating-action-title,
+.seating-action-card:hover .seating-action-description {
+  color: #020617 !important;
+}

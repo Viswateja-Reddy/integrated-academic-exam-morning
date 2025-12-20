@@ -16,16 +16,21 @@
   position: relative;
 }
 
+/* Outer glass card */
 .seating-card {
   width: 100%;
-  max-width: 640px;
+  max-width: 960px;              /* wider to match screenshot */
   margin: 1.5rem 0 0;
-  padding: 2.3rem 2.2rem 2.1rem;
+  padding: 2.4rem 2.3rem 2.2rem;
   border-radius: 1.8rem;
-  background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.9));
-  border: 1px solid rgba(148, 163, 184, 0.32);
-  box-shadow: 0 26px 90px rgba(15, 23, 42, 1);
-  backdrop-filter: blur(24px);
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.06), transparent 55%),
+    rgba(248, 250, 252, 0.04);
+  border: 1px solid rgba(248, 250, 252, 0.22);
+  box-shadow:
+    0 32px 80px rgba(15, 23, 42, 0.9),
+    0 0 0 1px rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(28px);
   position: relative;
   overflow: hidden;
 }
@@ -38,36 +43,83 @@
   background: conic-gradient(
     from 210deg,
     transparent 0deg,
-    rgba(248, 113, 113, 0.18) 70deg,
+    rgba(248, 113, 113, 0.16) 70deg,
     transparent 140deg,
-    rgba(249, 115, 22, 0.18) 210deg,
+    rgba(59, 130, 246, 0.18) 210deg,
     transparent 280deg
   );
-  opacity: 0.65;
+  opacity: 0.9;
   mix-blend-mode: screen;
   pointer-events: none;
 }
 
-/* header */
-.seating-header {
+/* layout: left info + right form */
+.seating-inner {
   position: relative;
   z-index: 1;
-  text-align: center;
-  margin-bottom: 1.8rem;
-  padding-bottom: 1.2rem;
-  border-bottom: 1px dashed rgba(148, 163, 184, 0.4);
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
+  gap: 2.5rem;
+  align-items: stretch;
+}
+
+/* left info block on light background */
+.seating-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-right: 1rem;
+  border-right: 1px solid rgba(148, 163, 184, 0.3);
 }
 
 .seating-title {
   font-size: 1.7rem;
-  color: #f9fafb;
-  margin: 0 0 0.4rem;
-  font-weight: 600;
+  color: #020617;
+  margin: 0 0 0.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 .seating-subtitle {
-  color: rgba(209, 213, 219, 0.9);
-  font-size: 0.96rem;
+  color: #020617;
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.seating-description {
+  color: rgba(15, 23, 42, 0.8);
+  font-size: 0.95rem;
+}
+
+/* Right dark form panel */
+.seating-form-panel {
+  border-radius: 1.6rem;
+  padding: 1.8rem 1.7rem 1.6rem;
+  background: radial-gradient(circle at top left, #020617 10%, #020617 45%, #020617 100%);
+  border: 1px solid rgba(30, 64, 175, 0.6);
+  box-shadow: 0 26px 90px rgba(15, 23, 42, 1);
+}
+
+/* header inside panel */
+.seating-header {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  margin-bottom: 1.6rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px dashed rgba(148, 163, 184, 0.45);
+}
+
+.seating-header-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #f9fafb;
+}
+
+.seating-header-subtitle {
+  font-size: 0.8rem;
+  color: rgba(148, 163, 184, 0.9);
 }
 
 /* form */
@@ -99,52 +151,53 @@
 .form-input {
   padding: 0.8rem 1rem;
   border-radius: 0.95rem;
-  border: 1px solid rgba(148, 163, 184, 0.55);
-  background: rgba(15, 23, 42, 0.85);
-  color: #e5e7eb;
+  border: 1px solid rgba(148, 163, 184, 0.7);
+  background: rgba(15, 23, 42, 0.98);
+  color: #f9fafb;
   font-size: 0.95rem;
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, transform 0.15s ease;
 }
 
 .form-input::placeholder {
-  color: rgba(148, 163, 184, 0.75);
+  color: rgba(148, 163, 184, 0.9);
 }
 
 .form-input:focus {
   outline: none;
-  border-color: rgba(248, 113, 113, 0.9);
-  box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.8), 0 0 25px rgba(248, 113, 113, 0.45);
-  background: rgba(15, 23, 42, 0.96);
+  border-color: rgba(248, 113, 113, 0.95);
+  box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.9), 0 0 25px rgba(248, 113, 113, 0.55);
+  background: #020617;
   transform: translateY(-1px);
 }
 
 .input-hint {
   font-size: 0.82rem;
-  color: rgba(148, 163, 184, 0.9);
+  color: rgba(242, 243, 244, 0.96);
 }
 
 /* submit button – same gradient style */
 .submit-button {
-  margin-top: 0.4rem;
-  align-self: flex-start;
-  padding: 0.85rem 1.9rem;
-  border-radius: 999px;
+  margin-top: 1.2rem;
+  align-self: stretch;
+  padding: 0.95rem 1.9rem;
+  border-radius: 0.9rem;
   border: 1px solid rgba(248, 250, 252, 0.25);
-  background: radial-gradient(circle at 0% 0%, #f97316 0%, #ef4444 50%, #b91c1c 100%);
+  background: linear-gradient(90deg, #4f46e5, #6366f1, #a855f7);
   color: #f9fafb;
   font-weight: 600;
-  font-size: 0.95rem;
-  letter-spacing: 0.05em;
+  font-size: 0.98rem;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   cursor: pointer;
-  box-shadow: 0 22px 70px rgba(248, 113, 113, 0.9);
+  box-shadow: 0 22px 70px rgba(59, 130, 246, 0.9);
   transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  text-align: center;
 }
 
 .submit-button:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 26px 90px rgba(248, 113, 113, 1);
-  filter: brightness(1.03);
+  box-shadow: 0 26px 90px rgba(59, 130, 246, 1);
+  filter: brightness(1.05);
 }
 
 .submit-button:disabled {
@@ -283,9 +336,16 @@
     border-radius: 1.5rem;
   }
 
-  .detail-row {
-    flex-direction: column;
-    align-items: flex-start;
+  .seating-inner {
+    grid-template-columns: 1fr;
+    gap: 1.8rem;
+  }
+
+  .seating-info {
+    border-right: none;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+    padding-right: 0;
+    padding-bottom: 1.1rem;
   }
 
   .logout-button {
@@ -315,5 +375,134 @@
   .submit-button,
   .logout-button {
     display: none;
+  }
+}
+/* ==== FINAL VISIBILITY FIX FOR SEATING FORM PANEL ==== */
+
+/* make all text inside the dark form panel light */
+.seating-form-panel,
+.seating-form-panel * {
+  color: #f9fafb !important;
+}
+
+/* soften helper / hint text slightly */
+.seating-form-panel .input-hint,
+.seating-form-panel p,
+.seating-form-panel span {
+  color: rgba(209, 213, 219, 0.96) !important;
+}
+
+/* labels a bit stronger */
+.seating-form-panel .form-label {
+  color: rgba(226, 232, 240, 1) !important;
+}
+
+/* input text + placeholder */
+.seating-form-panel .form-input {
+  color: #f9fafb !important;
+}
+
+.seating-form-panel .form-input::placeholder {
+  color: rgba(148, 163, 184, 0.9) !important;
+}
+/* ===== FINAL VISIBILITY FIX FOR SEATING CARD (MATCHES CURRENT JSX) ===== */
+
+/* Make all text inside the dark seating card light */
+.seating-card,
+.seating-card * {
+  color: #f9fafb !important;
+}
+
+/* Stronger label text */
+.seating-card .form-label {
+  color: rgba(226, 232, 240, 1) !important;
+}
+
+/* Hint / helper text slightly dimmer but still readable */
+.seating-card .input-hint {
+  color: rgba(203, 213, 225, 0.96) !important;
+}
+
+/* Input text & placeholder */
+.seating-card .form-input {
+  color: #f9fafb !important;
+  background: rgba(15, 23, 42, 0.98) !important;
+}
+
+.seating-card .form-input::placeholder {
+  color: rgba(148, 163, 184, 0.9) !important;
+}
+
+/* Keep main heading and subtitle clearly visible */
+.seating-title {
+  color: #f9fafb !important;
+}
+
+.seating-subtitle {
+  color: rgba(209, 213, 219, 0.96) !important;
+}
+/* ==== VISIBILITY FIX FOR ALLOCATION DETAILS CARD ==== */
+
+.allocation-details,
+.allocation-details * {
+  color: #f9fafb !important;
+}
+
+/* labels slightly dimmer than values */
+.allocation-details .detail-label {
+  color: rgba(209, 213, 219, 0.96) !important;
+}
+
+.allocation-details .detail-value {
+  color: #f9fafb !important;
+}
+
+/* title bright + underline kept */
+.allocation-details .allocation-title {
+  color: #f9fafb !important;
+}
+
+/* seat badge: keep accent but readable */
+.allocation-details .seat-highlight {
+  background: rgba(248, 113, 113, 0.25) !important;
+  color: #fef2f2 !important;
+}
+
+
+
+
+/* ===== Student seating mobile layout ===== */
+@media (max-width: 640px) {
+  .seating-container {
+    padding: 88px 1.1rem 2rem;
+  }
+
+  .seating-card {
+    padding: 2rem 1.5rem 1.8rem;
+    border-radius: 1.5rem;
+  }
+
+  /* stack header text above form */
+  .seating-inner {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+  }
+
+  .seating-info {
+    border-right: none;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+    padding-right: 0;
+    padding-bottom: 1rem;
+    text-align: center;
+  }
+
+  .submit-button {
+    width: 100%;
+  }
+
+  .logout-button {
+    position: static;
+    align-self: flex-end;
+    margin-bottom: 0.6rem;
   }
 }

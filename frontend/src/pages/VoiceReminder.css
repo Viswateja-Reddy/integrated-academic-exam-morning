@@ -1,0 +1,289 @@
+/* =========================================
+   VOICE REMINDER – DARK GLASS THEME
+   ========================================= */
+
+/* Wrap your root like:
+   <div className="voice-reminder-page">
+     <div className="voice-reminder-container">
+       ...existing content...
+     </div>
+   </div>
+*/
+
+/* Page background */
+.voice-reminder-page {
+  min-height: 100vh;
+  padding: 96px 1.75rem 2.75rem;
+  background:
+    radial-gradient(circle at top left, rgba(248, 113, 113, 0.45), transparent 55%),
+    radial-gradient(circle at bottom right, rgba(249, 115, 22, 0.45), transparent 55%),
+    #020617;
+  font-family: inherit;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* Glass container */
+.voice-reminder-container {
+  width: 100%;
+  max-width: 720px;
+  border-radius: 1.6rem;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.9));
+  box-shadow: 0 26px 90px rgba(15, 23, 42, 1);
+  backdrop-filter: blur(22px);
+  overflow: hidden;
+}
+
+/* Override old outer shell */
+.min-h-screen.bg-gray-50.py-12.px-4 {
+  min-height: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.max-w-2xl.mx-auto.bg-white.rounded-xl.shadow-md.overflow-hidden {
+  max-width: none;
+  margin: 0;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Inner padding */
+.p-8 {
+  padding: 2.1rem 2rem 1.9rem;
+}
+
+/* Header */
+.text-center.mb-8 {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.text-3xl.font-bold.text-gray-900 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #f9fafb;
+}
+
+.mt-2.text-sm.text-gray-600,
+.mt-1.text-xs.text-gray-500 {
+  color: rgba(148, 163, 184, 0.96);
+}
+
+/* Messages */
+.mb-6.p-3.bg-red-50.text-red-700.rounded-md.text-sm {
+  margin-bottom: 1.5rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.9rem;
+  background: rgba(248, 113, 113, 0.16);
+  color: #fecaca;
+  border: 1px solid rgba(248, 113, 113, 0.7);
+  font-size: 0.9rem;
+}
+
+.mb-6.p-3.bg-green-50.text-green-700.rounded-md.text-sm {
+  margin-bottom: 1.5rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.9rem;
+  background: rgba(22, 163, 74, 0.18);
+  color: #bbf7d0;
+  border: 1px solid rgba(22, 163, 74, 0.7);
+  font-size: 0.9rem;
+}
+
+/* Section headings */
+.text-lg.font-medium.text-gray-900.mb-4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #f9fafb;
+  margin-bottom: 1rem;
+}
+
+/* Labels */
+.block.text-sm.font-medium.text-gray-700 {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: rgba(226, 232, 240, 0.96);
+}
+
+/* Required star */
+.text-red-500 {
+  color: #f97316;
+}
+
+/* Inputs & datetime inputs */
+.mt-1.block.w-full.border.border-gray-300.rounded-md.shadow-sm.py-2.px-3,
+.mt-1.block.w-full.border.border-gray-300.rounded-md.shadow-sm.py-2.px-3:focus {
+  width: 100%;
+  border-radius: 0.95rem;
+  border: 1px solid rgba(148, 163, 184, 0.6);
+  padding: 0.75rem 0.95rem;
+  font-size: 0.95rem;
+  background: rgba(15, 23, 42, 0.85);
+  color: #e5e7eb;
+  outline: none;
+  box-shadow: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, transform 0.15s ease;
+}
+
+.mt-1.block.w-full.border.border-gray-300.rounded-md.shadow-sm.py-2.px-3::placeholder {
+  color: rgba(148, 163, 184, 0.75);
+}
+
+.mt-1.block.w-full.border.border-gray-300.rounded-md.shadow-sm.py-2.px-3:focus {
+  border-color: rgba(248, 113, 113, 0.9);
+  box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.8), 0 0 25px rgba(248, 113, 113, 0.45);
+  background: rgba(15, 23, 42, 0.96);
+  transform: translateY(-1px);
+}
+
+/* Buttons row layout */
+.flex {
+  display: flex;
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+.space-y-3 > * + * {
+  margin-top: 0.75rem;
+}
+
+.sm\:flex-row {
+  flex-direction: row;
+}
+
+.sm\:space-y-0 > * + * {
+  margin-top: 0;
+}
+
+.sm\:space-x-4 > * + * {
+  margin-left: 1rem;
+}
+
+/* Primary enable button & submit */
+.w-full.flex.justify-center.py-2.px-4.border.border-transparent.rounded-md.shadow-sm.text-sm.font-medium.text-white.bg-blue-600,
+.w-full.flex.justify-center.py-2.px-4.border.border-transparent.rounded-md.shadow-sm.text-sm.font-medium.text-white.bg-green-600,
+.w-full.flex.justify-center.py-2.px-4.border.border-transparent.rounded-md.shadow-sm.text-sm.font-medium.text-white.bg-purple-600 {
+  border-radius: 999px;
+  border: 1px solid rgba(248, 250, 252, 0.25);
+  background: radial-gradient(circle at 0% 0%, #f97316 0%, #ef4444 50%, #b91c1c 100%);
+  color: #f9fafb;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: 0 22px 70px rgba(248, 113, 113, 0.9);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.w-full.flex.justify-center.py-2.px-4.border.border-transparent.rounded-md.shadow-sm.text-sm.font-medium.text-white.bg-blue-600:hover,
+.w-full.flex.justify-center.py-2.px-4.border.border-transparent.rounded-md.shadow-sm.text-sm.font-medium.text-white.bg-green-600:hover,
+.w-full.flex.justify-center.py-2.px-4.border.border-transparent.rounded-md.shadow-sm.text-sm.font-medium.text-white.bg-purple-600:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 26px 90px rgba(248, 113, 113, 1);
+  filter: brightness(1.03);
+}
+
+/* Disabled */
+.disabled\:opacity-50.disabled\:cursor-not-allowed {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Cancel button */
+.w-full.flex.justify-center.py-2.px-4.border.border-gray-300.rounded-md.shadow-sm.text-sm.font-medium.text-gray-700.bg-white {
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.7);
+  background: transparent;
+  color: rgba(148, 163, 184, 0.96);
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  text-decoration: none;
+}
+
+.w-full.flex.justify-center.py-2.px-4.border.border-gray-300.rounded-md.shadow-sm.text-sm.font-medium.text-gray-700.bg-white:hover {
+  background: rgba(15, 23, 42, 0.9);
+  border-color: rgba(248, 113, 113, 0.9);
+  color: #fecaca;
+}
+
+/* Misc spacing utilities */
+.space-y-6 > * + * {
+  margin-top: 1.5rem;
+}
+
+.space-y-4 > * + * {
+  margin-top: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .voice-reminder-page {
+    padding: 88px 1.1rem 2rem;
+  }
+
+  .voice-reminder-container {
+    border-radius: 1.4rem;
+  }
+
+  .p-8 {
+    padding: 1.9rem 1.6rem 1.6rem;
+  }
+
+  .sm\:flex-row {
+    flex-direction: column;
+  }
+
+  .sm\:space-x-4 > * + * {
+    margin-left: 0;
+  }
+}
+/* Style datetime-local calendar/time icon to be visible on dark background */
+input[type="datetime-local"] {
+  color-scheme: dark;
+  accent-color: #f97316; /* red–orange accent */
+}
+
+/* WebKit calendar/time icon color */
+input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+  color: #f97316;
+  filter: invert(60%) sepia(90%) saturate(500%) hue-rotate(340deg) brightness(110%);
+  cursor: pointer;
+}
+
+/* Firefox icon focus ring & accent */
+input[type="datetime-local"]:-moz-focusring {
+  color: transparent;
+  text-shadow: 0 0 0 #f9fafb;
+}
+/* Ensure long text wraps inside primary buttons */
+.w-full.flex.justify-center.py-2.px-4.border.border-transparent.rounded-md.shadow-sm.text-sm.font-medium.text-white.bg-blue-600,
+.w-full.flex.justify-center.py-2.px-4.border.border-transparent.rounded-md.shadow-sm.text-sm.font-medium.text-white.bg-green-600,
+.w-full.flex.justify-center.py-2.px-4.border.border-transparent.rounded-md.shadow-sm.text-sm.font-medium.text-white.bg-purple-600 {
+  max-width: 260px;
+  white-space: normal;
+  text-align: center;
+}
+
+/* Center them when not full width on larger screens */
+.sm\:flex-row .w-full.flex.justify-center.py-2.px-4.border.border-transparent.rounded-md.shadow-sm.text-sm.font-medium.text-white.bg-blue-600 {
+  margin-left: auto;
+  margin-right: auto;
+}
+/* Buttons row: side by side with gap */
+.flex.flex-col.space-y-3.sm\:flex-row.sm\:space-y-0.sm\:space-x-4 {
+  display: flex;
+  flex-direction: row;
+  gap: 0.9rem;          /* space between buttons */
+}
+
+/* Common button base: more padding */
+.w-full.flex.justify-center.py-2.px-4 {
+  padding: 0.9rem 2.2rem;   /* increased vertical & horizontal padding */
+}

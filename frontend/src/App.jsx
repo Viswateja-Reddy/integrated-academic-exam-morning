@@ -25,6 +25,9 @@ import StudentSeat from './pages/StudentSeat'
 import StudentClubEvents from './pages/StudentClubEvents'
 import StudentCalendar from './pages/StudentCalendar'
 import StudentStudyContent from './pages/StudentStudyContent'
+import VoiceReminder from './pages/VoiceReminder'
+import ProjectGuide from './pages/ProjectGuide'
+import DomainProjects from './pages/DomainProjects'
 
 // Admin pages
 import AdminDashboard from './pages/AdminDashboard'
@@ -41,6 +44,8 @@ import SeatingManagerAllocation from './pages/SeatingManagerAllocation'
 // Club Coordinator pages
 import ClubCoordinatorDashboard from './pages/ClubCoordinatorDashboard'
 import ClubCoordinatorEvents from './pages/ClubCoordinatorEvents'
+import PreviousQuestionPapers from './pages/PreviousQuestionPapers'
+import StudyMaterials from './pages/StudyMaterials'
 
 function AppLayout({ children }) {
   return (
@@ -117,6 +122,46 @@ function AppRoutes() {
           element={
             <PageTransition>
               <ClubDetail />
+            </PageTransition>
+          }
+        />
+        <Route
+          path="/voice-reminder"
+          element={
+            <PageTransition>
+              <VoiceReminder />
+            </PageTransition>
+          }
+        />
+        <Route
+          path="/previous-question-papers"
+          element={
+            <PageTransition>
+              <PreviousQuestionPapers />
+            </PageTransition>
+          }
+        />
+        <Route
+          path="/study-materials"
+          element={
+            <PageTransition>
+              <StudyMaterials />
+            </PageTransition>
+          }
+        />
+        <Route
+          path="/project-guide"
+          element={
+            <PageTransition>
+              <ProjectGuide />
+            </PageTransition>
+          }
+        />
+        <Route
+          path="/project-domains/:domain"
+          element={
+            <PageTransition>
+              <DomainProjects />
             </PageTransition>
           }
         />

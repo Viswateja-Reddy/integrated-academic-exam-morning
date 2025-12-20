@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import '../index.css';
 
@@ -57,6 +57,10 @@ const Landing = () => {
               <a href="#features" className="primary-button">Explore Platform</a>
               <Link to="/login" className="secondary-button">Login</Link>
               <Link to="/clubs" className="secondary-button">Explore MLRIT Clubs</Link>
+              <Link to="/voice-reminder" className="secondary-button" aria-label="Add Exam Voice Reminder">Add Exam Reminder</Link>
+              <Link to="/previous-question-papers" className="secondary-button" aria-label="Previous Year Question Papers">Previous Year Question Papers</Link>
+              <Link to="/study-materials" className="secondary-button" aria-label="Study Materials">Study Materials</Link>
+              <Link to="/project-guide" className="secondary-button" aria-label="Project Guide">Project Guide</Link>
             </div>
           </div>
         </div>
@@ -99,6 +103,101 @@ const Landing = () => {
           <h2>Ready to get started?</h2>
           <p>Join thousands of educational institutions managing their academic processes efficiently.</p>
           <Link to="/register" className="primary-button">Get Started Now</Link>
+        </div>
+      </section>
+
+      {/* College Location Section */}
+      <section className="college-location">
+        <div className="container">
+          <h2>Find us on Google Maps</h2>
+          <p className="location-subtitle">College Location</p>
+          <div className="map-container">
+            <iframe 
+              title="MLR Institute of Technology Location"
+              src="https://www.google.com/maps?q=MLR%20Institute%20of%20Technology%20Dundigal%20Hyderabad&output=embed"
+              width="100%"
+              height="300"
+              style={{ border: 0 }}
+              allowFullScreen=""
+              loading="lazy"
+              aria-hidden="false"
+              tabIndex="0">
+            </iframe>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Form Section */}
+      <section className="contact-form">
+        <div className="container">
+          <h2>Send Us Your Query</h2>
+          <form onSubmit={(e) => {
+            e.preventDefault();
+            const name = e.target.name.value.trim();
+            const email = e.target.email.value.trim();
+            const message = e.target.message.value.trim();
+            
+            if (!name || !email || !message) {
+              alert('Please fill in all required fields');
+              return;
+            }
+            
+            const subject = `Query from Website – ${name}`;
+            const body = `Name: ${name}%0D%0AEmail: ${email}%0D%0A%0D%0AQuery:%0D%0A${message}`;
+            
+            window.location.href = `mailto:viswateja5747@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
+            
+            // Show success message
+            const successMsg = document.createElement('div');
+            successMsg.className = 'success-message';
+            successMsg.textContent = 'Your query is ready to be sent via email.';
+            e.target.appendChild(successMsg);
+            
+            // Clear form
+            e.target.reset();
+            
+            // Remove success message after 5 seconds
+            setTimeout(() => {
+              successMsg.remove();
+            }, 5000);
+          }}>
+            <div className="form-group">
+              <label htmlFor="name">Name *</label>
+              <input 
+                type="text" 
+                id="name" 
+                name="name" 
+                required 
+                aria-required="true"
+                aria-label="Your name"
+              />
+            </div>
+            <div className="form-group">
+              <label htmlFor="email">Email *</label>
+              <input 
+                type="email" 
+                id="email" 
+                name="email" 
+                required 
+                aria-required="true"
+                aria-label="Your email address"
+              />
+            </div>
+            <div className="form-group">
+              <label htmlFor="message">Your Query *</label>
+              <textarea 
+                id="message" 
+                name="message" 
+                rows="5" 
+                required 
+                aria-required="true"
+                aria-label="Your query"
+              ></textarea>
+            </div>
+            <button type="submit" className="primary-button" aria-label="Send your query">
+              Send Query
+            </button>
+          </form>
         </div>
       </section>
 

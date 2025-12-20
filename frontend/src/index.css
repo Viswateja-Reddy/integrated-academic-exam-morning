@@ -1,4 +1,5 @@
 /* ===== CSS Variables ===== */
+
 :root {
   /* Colors */
   --primary-red: #ef4444;
@@ -1081,6 +1082,7 @@ a {
   padding: 0.5rem 0;
 }
 
+
 /* ===============================
    BUTTONS
 ================================ */
@@ -1908,4 +1910,324 @@ table tbody tr:hover {
 }
 .text-5xl {
   font-size: 2.5rem;
+}
+
+/* Contact Form Styles */
+.contact-form {
+  background-color: var(--card-bg);
+  padding: var(--spacing-xl) 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.contact-form h2 {
+  text-align: center;
+  margin-bottom: var(--spacing-md);
+  color: var(--text-dark);
+  font-size: 2rem;
+}
+
+.contact-form form {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: var(--spacing-md);
+  background-color: var(--card-elevated);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+
+.contact-form .form-group {
+  margin-bottom: var(--spacing-md);
+}
+
+.contact-form label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--text-dark);
+  font-weight: 500;
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background-color: rgba(255, 255, 255, 0.03);
+  color: var(--text-dark);
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.contact-form input[type="text"]:focus,
+.contact-form input[type="email"]:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--primary-orange);
+  box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.2);
+}
+
+.contact-form textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.contact-form button[type="submit"] {
+  display: block;
+  width: 100%;
+  padding: 0.75rem;
+  background: linear-gradient(135deg, var(--primary-orange), var(--primary-red));
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.contact-form button[type="submit"]:hover {
+  background: linear-gradient(135deg, var(--primary-orange-dark), var(--primary-red-dark));
+  transform: translateY(-1px);
+}
+
+.contact-form .success-message {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  background-color: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: var(--radius-sm);
+  color: #10b981;
+  text-align: center;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* ===== Landing – Form Query Section ===== */
+
+/* ===== Landing – bottom query form (no JSX changes) ===== */
+
+/* Target the last section on the landing page */
+.landing-page section:last-of-type {
+  padding: 3.5rem 1.75rem 4.2rem;
+  background: radial-gradient(circle at top, rgba(15, 23, 42, 0.9), #020617);
+}
+
+/* Inner container (the div that wraps heading + form) */
+.landing-page section:last-of-type > .container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2.4rem 2.2rem;
+  border-radius: 1.8rem;
+  background:
+    radial-gradient(circle at top left, rgba(248, 113, 113, 0.2), rgba(249, 115, 22, 0.15)),
+    rgba(15, 23, 42, 0.94);
+  border: 1px solid rgba(248, 250, 252, 0.08);
+  box-shadow: 0 30px 80px rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(24px);
+  color: #e5e7eb;
+}
+
+/* Headings and text */
+.landing-page section:last-of-type h2 {
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #f9fafb;
+  margin-bottom: 0.6rem;
+}
+
+.landing-page section:last-of-type p {
+  font-size: 0.95rem;
+  color: rgba(148, 163, 184, 0.92);
+  margin-bottom: 1.8rem;
+}
+
+/* Form layout */
+.landing-page section:last-of-type form {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 1.25rem 1.75rem;
+  align-items: flex-start;
+}
+
+/* Labels (first child of each field wrapper) */
+.landing-page section:last-of-type form label {
+  display: block;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: rgba(209, 213, 219, 0.9);
+  margin-bottom: 0.35rem;
+}
+
+/* Inputs and textarea in that form */
+.landing-page section:last-of-type form input,
+.landing-page section:last-of-type form textarea {
+  width: 100%;
+  border-radius: 0.9rem;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  background: rgba(15, 23, 42, 0.9);
+  color: #f9fafb;
+  padding: 0.85rem 0.95rem;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.landing-page section:last-of-type form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.landing-page section:last-of-type form input::placeholder,
+.landing-page section:last-of-type form textarea::placeholder {
+  color: rgba(148, 163, 184, 0.7);
+}
+
+/* Focus state */
+.landing-page section:last-of-type form input:focus,
+.landing-page section:last-of-type form textarea:focus {
+  border-color: rgba(249, 115, 22, 0.95);
+  box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.7), 0 18px 45px rgba(249, 115, 22, 0.35);
+  background: rgba(15, 23, 42, 0.98);
+}
+
+/* Submit button – select the last button in that form */
+.landing-page section:last-of-type form button[type="submit"],
+.landing-page section:last-of-type form button:last-of-type {
+  border: none;
+  outline: none;
+  border-radius: 999px;
+  padding: 0.9rem 2.4rem;
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #0b1120;
+  cursor: pointer;
+  background-image: linear-gradient(135deg, #f97316, #ef4444);
+  box-shadow: 0 22px 55px rgba(248, 113, 113, 0.85);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+  justify-self: flex-start;
+}
+
+.landing-page section:last-of-type form button[type="submit"]:hover,
+.landing-page section:last-of-type form button:last-of-type:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow: 0 28px 70px rgba(248, 113, 113, 0.95);
+}
+
+.landing-page section:last-of-type form button[type="submit"]:active,
+.landing-page section:last-of-type form button:last-of-type:active {
+  transform: translateY(0);
+  box-shadow: 0 16px 40px rgba(248, 113, 113, 0.75);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .landing-page section:last-of-type {
+    padding: 3rem 1.3rem 3.5rem;
+  }
+
+  .landing-page section:last-of-type > .container {
+    padding: 2rem 1.6rem;
+    border-radius: 1.5rem;
+  }
+
+  .landing-page section:last-of-type form {
+    grid-template-columns: 1fr;
+  }
+
+  .landing-page section:last-of-type form button[type="submit"],
+  .landing-page section:last-of-type form button:last-of-type {
+    width: 100%;
+    text-align: center;
+    justify-self: stretch;
+  }
+}
+
+
+
+/* ===== Global mobile tweaks (<= 640px) ===== */
+@media (max-width: 640px) {
+  body {
+    font-size: 0.95rem;
+  }
+
+  .container,
+  .max-w-4xl,
+  .admin-dashboard,
+  .dashboard-container {
+    padding-left: 1.1rem;
+    padding-right: 1.1rem;
+  }
+
+  /* Make all glass cards fill width on mobile */
+  .glass-card,
+  .seating-card,
+  .progress-tracker {
+    max-width: 100%;
+    border-radius: 1.4rem;
+  }
+
+  /* Stack two‑column sections */
+  .seating-inner,
+  .dashboard-grid,
+  .actions-grid,
+  .metric-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Buttons full width */
+  button,
+  .submit-button,
+  .primary-btn {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+
+
+/* ===== CLUB DETAIL TEXT VISIBILITY FIX ===== */
+
+/* Card container on this page */
+.club-detail .container {
+  background: #ffffff;                 /* keep white card */
+  color: #020617;                      /* dark text by default */
+}
+
+/* Main heading already gradient; leave as is */
+
+/* Section titles: darker */
+.club-detail .about-section h2,
+.club-detail .known-for h2,
+.club-detail .gallery h2 {
+  color: #020617 !important;
+}
+
+/* About paragraph: solid readable gray */
+.club-detail .about-section p {
+  color: #111827 !important;           /* dark gray */
+}
+
+/* Known-for list items */
+.club-detail .known-for li {
+  color: #111827 !important;
+}
+
+/* Bullet dots */
+.club-detail .known-for li::before {
+  background: #f97316;
+}
+
+/* Any text inside the white card that still inherits old light color */
+.club-detail .container * {
+  text-shadow: none;
 }

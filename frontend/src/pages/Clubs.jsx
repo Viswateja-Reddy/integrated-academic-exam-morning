@@ -1,6 +1,8 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import '../index.css';
+import './Clubs.css';
+
 
 const clubsData = [
   {
